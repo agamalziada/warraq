@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Warraq Island — Full Crisis Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:   #378ADD;
+  --coral:  #D85A30;
+  --teal:   #1D9E75;
+  --amber:  #BA7517;
+  --gray:   #888780;
+  --purple: #6B4FAE;
+  --dark:   #2c2c2a;
+  --bg:     #ffffff;
+  --text:   #2c2c2a;
+  --muted:  #5f5e5a;
+  --border: #e0ddd6;
+  --light:  #f7f6f3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+#root { position: relative; }
+
+/* ═══ MASTHEAD ═══════════════════════════════════════════ */
+.mast {
+  background: var(--dark);
+  color: #fff;
+  padding: 28px 24px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.mast::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 85% 50%, rgba(55,138,221,0.2) 0%, transparent 65%),
+              radial-gradient(ellipse 50% 60% at 15% 30%, rgba(216,90,48,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+.mast-inner { position: relative; }
+.mast-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 8px; display: block;
+}
+.mast h1 {
+  font-size: clamp(18px, 4vw, 28px); font-weight: 800;
+  line-height: 1.3; margin-bottom: 8px; color: #fff;
+}
+.mast h1 em { color: var(--blue); font-style: normal; }
+.mast-sub { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.65; }
+.stats {
+  display: flex; gap: 0; margin-top: 18px; flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px;
+}
+.stat { flex: 1; min-width: 90px; border-right: 1px solid rgba(255,255,255,.1); padding: 0 16px; }
+.stat:first-child { padding-left: 0; }
+.stat:last-child { border-right: none; }
+.stat-n { font-size: 18px; font-weight: 700; color: var(--blue); display: block; line-height: 1.1; }
+.stat-l { font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px; display: block; }
+
+/* ═══ LEGEND ═════════════════════════════════════════════ */
+.legend {
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+.leg-lbl { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+.li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.ld { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ═══ TIMELINE ══════════════════════════════════════════ */
+.tl { padding: 20px 20px 0; }
+
+.ph {
+  display: flex; align-items: center; gap: 12px;
+  margin: 28px 0 16px;
+}
+.ph::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.ph-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 11px; color: #fff; white-space: nowrap; border-radius: 3px;
+}
+.ph-lbl { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+.ev { display: grid; grid-template-columns: 70px 20px 1fr; margin-bottom: 3px; }
+.ev-date {
+  padding: 16px 0 16px 12px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1px;
+}
+.ev-yr { font-size: 12px; font-weight: 700; color: var(--gray); line-height: 1; }
+.ev-mo { font-size: 10px; color: var(--border); }
+.ev-spine { display: flex; flex-direction: column; align-items: center; padding-top: 18px; }
+.ev-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; z-index: 1; }
+.ev-line { flex: 1; width: 2px; background: var(--border); margin-top: 4px; }
+.ev:last-child .ev-line { display: none; }
+
+.card {
+  margin: 8px 12px 8px 0;
+  padding: 13px 16px;
+  border-left: 3px solid;
+  background: var(--light);
+  transition: transform .15s;
+}
+.card:hover { transform: translateX(2px); }
+.card-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 2px 7px; display: inline-block; margin-bottom: 7px; color: #fff; border-radius: 2px;
+}
+.card-title { font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; color: var(--text); }
+.card-body { font-size: 12px; color: var(--muted); line-height: 1.75; }
+.card-body strong { color: var(--text); font-weight: 700; }
+.card-src { font-size: 10px; color: var(--border); margin-top: 7px; font-style: italic; }
+.card.key .card-title { font-size: 15px; }
+
+.t-legal   { border-color: var(--blue);   background: #eef4fb; }
+.t-decree  { border-color: var(--amber);  background: #fdf6e8; }
+.t-force   { border-color: var(--coral);  background: #fdf1ee; }
+.t-resist  { border-color: var(--teal);   background: #edf7f3; }
+.t-hrights { border-color: var(--purple); background: #f3eefc; }
+.t-negot   { border-color: var(--gray);   background: #f4f3f0; }
+.t-proj    { border-color: var(--blue);   background: #eef4fb; }
+.t-current { border-color: var(--coral);  background: #fdf1ee; }
+
+.d-legal   { background: var(--blue);   }
+.d-decree  { background: var(--amber);  }
+.d-force   { background: var(--coral);  }
+.d-resist  { background: var(--teal);   }
+.d-hrights { background: var(--purple); }
+.d-negot   { background: var(--gray);   }
+.d-proj    { background: var(--blue);   }
+.d-current { background: var(--coral);  }
+
+.bg-legal   { background: var(--blue);   }
+.bg-decree  { background: var(--amber);  }
+.bg-force   { background: var(--coral);  }
+.bg-resist  { background: var(--teal);   }
+.bg-hrights { background: var(--purple); }
+.bg-negot   { background: var(--gray);   }
+.bg-proj    { background: var(--blue);   }
+
+.card.key-flag { border-left-width: 4px; }
+.key-marker {
+  display: inline-block;
+  background: var(--coral); color: #fff;
+  font-size: 9px; font-weight: 700; letter-spacing: .12em;
+  padding: 2px 7px; margin-bottom: 7px; border-radius: 2px; text-transform: uppercase;
+}
+.card.current { border-left: 4px solid var(--coral); background: #fdf1ee; }
+
+.callout {
+  background: var(--dark); color: #fff;
+  padding: 16px 20px; margin: 10px 12px 10px 0;
+}
+.callout-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+.callout-title::before { content: '★ '; color: #f5c842; }
+.callout-body { font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.7; }
+
+/* ═══ PREVIEW / EXPAND / COLLAPSE ═══════════════════════ */
+#preview-zone { position: relative; }
+#fade-out {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.97) 70%, #fff 100%);
+  pointer-events: none;
+  transition: opacity .3s;
+}
+#expand-btn-wrap { padding: 12px 20px 20px; display: flex; justify-content: center; }
+.btn-expand {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--dark); color: #fff;
+  border: none; cursor: pointer;
+  padding: 13px 24px; font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 700; border-radius: 4px;
+  transition: background .2s; width: 100%; justify-content: center;
+}
+.btn-expand:hover { background: #1a1a18; }
+.btn-expand .arrow { font-size: 16px; }
+.btn-count {
+  background: var(--coral); color: #fff;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+}
+#full-tl { max-height: 0; overflow: hidden; transition: max-height 0s; }
+#full-tl.open { max-height: none; overflow: visible; }
+#collapse-btn-wrap { padding: 8px 20px 24px; display: none; justify-content: center; }
+.btn-collapse {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--light); color: var(--muted);
+  border: 1px solid var(--border); cursor: pointer;
+  padding: 10px 20px; font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 700; border-radius: 4px;
+  transition: background .2s;
+}
+.btn-collapse:hover { background: #eee; }
+
+.footer {
+  background: var(--dark); color: rgba(255,255,255,.35);
+  padding: 14px 20px; font-size: 10px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+
+@media (max-width: 480px) {
+  .ev { grid-template-columns: 52px 18px 1fr; }
+  .stats { gap: 12px; }
+  .stat { min-width: 70px; padding: 0 10px; }
+}
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- MASTHEAD -->
+<div class="mast">
+  <div class="mast-inner">
+    <span class="mast-tag">Zawia3 · Documentation — Full Timeline</span>
+    <h1>Warraq <em>Island</em><br>A Land Rights Crisis</h1>
+    <p class="mast-sub">An ongoing crisis since 1998 — between residents determined to stay and state plans to transform the island into a luxury investment project. Over 90,000 lives at stake.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-n">1,400</span><span class="stat-l">feddans — island area</span></div>
+      <div class="stat"><span class="stat-n">90,000+</span><span class="stat-l">residents</span></div>
+      <div class="stat"><span class="stat-n">27 years</span><span class="stat-l">of ongoing crisis</span></div>
+      <div class="stat"><span class="stat-n">EGP 17.5bn</span><span class="stat-l">projected development cost</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <span class="leg-lbl">Key:</span>
+  <div class="li"><div class="ld" style="background:var(--blue)"></div> Legal ruling/decree</div>
+  <div class="li"><div class="ld" style="background:var(--amber)"></div> Government order</div>
+  <div class="li"><div class="ld" style="background:var(--coral)"></div> Security crackdown/violence</div>
+  <div class="li"><div class="ld" style="background:var(--teal)"></div> Residents' resistance</div>
+  <div class="li"><div class="ld" style="background:var(--purple)"></div> Human rights</div>
+  <div class="li"><div class="ld" style="background:var(--gray)"></div> Negotiations</div>
+  <div class="li"><div class="ld" style="background:var(--blue)"></div> Development project</div>
+</div>
+
+<!-- PREVIEW ZONE -->
+<div id="preview-zone">
+  <div class="tl">
+
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--blue)">Phase 1</span>
+      <span class="ph-lbl">Legal Origins — 1998 to 2016</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">1998</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Government order</span>
+        <div class="card-title">Al-Ganzouri Decree: Warraq Designated a Nature Reserve</div>
+        <div class="card-body">Prime Minister <strong>Kamal Al-Ganzouri</strong> issued Decree No. 1969 of 1998, designating 188 Nile islands — including Warraq — as nature reserves, prohibiting construction and placing them under environmental management. <strong>The decree raised suspicions among residents about the government's true intentions.</strong></div>
+        <div class="card-src">Source: Al-Watan, Al Jazeera, Mada Masr</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2000</span><span class="ev-mo">May</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree key key-flag">
+        <span class="key-marker">★ The Opening Shot</span>
+        <div class="card-title">Atef Ebeid: Warraq Declared "Public Utility"</div>
+        <div class="card-body">Prime Minister <strong>Atef Ebeid</strong> issued a decree converting Warraq and Al-Dahab islands into <strong>"public utilities"</strong>, paving the way for state takeover. This was the true starting point of the crisis. Observers note that businessmen close to Mubarak sought to develop it into a luxury resort.</div>
+        <div class="card-src">Source: Shabakat, Idaaat, Al-Ahram</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2002</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-legal"></div><div class="ev-line"></div></div>
+      <div class="card t-legal key key-flag">
+        <span class="card-tag bg-legal">Court ruling in residents' favor</span>
+        <div class="card-title">Administrative Court Annuls the Eviction Decree</div>
+        <div class="card-body">Residents filed a lawsuit before the Council of State, and <strong>the Supreme Administrative Court ruled in their favor</strong>, annulling the "public utility" designation. Many residents hold property deeds dating back to the 1940s. <strong>This ruling temporarily halted Mubarak-era plans.</strong></div>
+        <div class="card-src">Source: Shabakat, Al Jazeera, Egyptian Commission for Rights and Freedoms</div>
+      </div>
+    </div>
+
+  </div>
+  <div id="fade-out"></div>
+</div>
+
+<!-- EXPAND BUTTON -->
+<div id="expand-btn-wrap">
+  <button class="btn-expand" onclick="expandTl()">
+    <span class="btn-count">+25 events</span>
+    <span>Read the full timeline</span>
+    <span class="arrow">↓</span>
+  </button>
+</div>
+
+<!-- FULL TIMELINE -->
+<div id="full-tl">
+  <div class="tl">
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2009</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Government order</span>
+        <div class="card-title">Environment Ministry Revives the Nature Reserve Proposal</div>
+        <div class="card-body">The Environment Ministry announced a plan to use Warraq and Al-Dahab islands as nature reserves with service projects. Residents viewed this as <strong>yet another attempt at displacement</strong>.</div>
+        <div class="card-src">Source: Shabakat</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2010</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Government order</span>
+        <div class="card-title">Nazif Government: Boundary Demarcation and "Horus City" Plan</div>
+        <div class="card-body"><strong>Ahmed Nazif</strong>'s government issued a decree demarcating administrative boundaries and drew up a plan to transform the island into <strong>"Horus City."</strong> The Urban Planning Authority began preparing a new master plan.</div>
+        <div class="card-src">Source: Al-Qessa, Zahma</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2011</span><span class="ev-mo">January</span></div>
+      <div class="ev-spine"><div class="ev-dot d-resist"></div><div class="ev-line"></div></div>
+      <div class="card t-resist">
+        <span class="card-tag bg-resist">Temporary reprieve</span>
+        <div class="card-title">January Revolution Suspends the Plans</div>
+        <div class="card-body">With the January 25 revolution and the fall of Mubarak, businessmen who had targeted the island retreated. <strong>Residents experienced a brief sense of relief</strong> until a new wave of pressure emerged under Sisi.</div>
+        <div class="card-src">Source: Bread and Freedom Party, Idaaat</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2014</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-resist"></div><div class="ev-line"></div></div>
+      <div class="card t-resist">
+        <span class="card-tag bg-resist">Protest</span>
+        <div class="card-title">Residents Protest Outside Giza Governorate Demanding a Bridge</div>
+        <div class="card-body">Residents gathered to demand a bridge to replace the ferry boats following repeated drowning incidents. <strong>Security forces dispersed the protest</strong> without addressing their demands.</div>
+        <div class="card-src">Source: Idaaat</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2016</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Decree + clashes</span>
+        <div class="card-title">Land Seized for the Rawda Al-Farag Axis — First Sisi-era Confrontations</div>
+        <div class="card-body">A decree was issued seizing island land for the <strong>Rawda Al-Farag highway axis</strong>. The first clashes between residents and security forces under Sisi took place, with some homes demolished.</div>
+        <div class="card-src">Source: Socialist Portal, Rassd</div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--amber)">Phase 2</span>
+      <span class="ph-lbl">The Major Escalation — 2017</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2017</span><span class="ev-mo">June</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree key key-flag">
+        <span class="card-tag bg-decree">Sisi conference + ministerial decree</span>
+        <div class="card-title">Sisi Orders Removal of "Encroachments" — Warraq Stripped of Nature Reserve Status</div>
+        <div class="card-body">At a conference on "removing encroachments on state property," <strong>Abdel Fattah el-Sisi</strong> alluded to Warraq. Prime Minister <strong>Sherif Ismail</strong> subsequently issued a decree on <strong>June 19, 2017</strong> excluding 17 Nile islands — Warraq first among them — from the 1998 nature reserve designation. <strong>The countdown had begun.</strong></div>
+        <div class="card-src">Source: Al-Watan, Al Jazeera, Rassd, Shabakat</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2017</span><span class="ev-mo">16 July</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force current key key-flag">
+        <span class="key-marker">★ Black Day — The Turning Point</span>
+        <div class="card-title">Mass Raid — One Killed, Dozens Injured, First Mass Arrests</div>
+        <div class="card-body">Security forces stormed the island to execute demolition orders on <strong>~700 homes</strong>. Birdshot and tear gas were deployed.<br><br>• <strong>Sayed Hassan Ali Al-Gizawi shot dead</strong> by birdshot<br>• More than 56 people injured<br>• <strong>18 young men arrested</strong> (9 taken from hospitals, 9 during the funeral)<br>• Forces later withdrew "with promises to return" and imposed a strict security cordon</div>
+        <div class="card-src">Source: Al-Masry Al-Youm, Al Jazeera, Masr Al-Arabia</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2017</span><span class="ev-mo">July–Sept</span></div>
+      <div class="ev-spine"><div class="ev-dot d-negot"></div><div class="ev-line"></div></div>
+      <div class="card t-negot">
+        <span class="card-tag" style="background:var(--gray);color:#fff">Negotiations + siege</span>
+        <div class="card-title">Army Negotiates — Demolitions "Indefinitely Postponed"</div>
+        <div class="card-body"><strong>General Kamel El-Wazir</strong> conducted negotiations with residents. All 18 detainees were eventually released. <strong>In exchange: a tight security cordon was imposed on all island entry and exit points — and remains in place to this day.</strong></div>
+        <div class="card-src">Source: Masr Al-Arabia, Al-Ahram</div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--coral)">Phase 3</span>
+      <span class="ph-lbl">Institutional Takeover — 2018 to 2021</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2018</span><span class="ev-mo">January</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree key key-flag">
+        <span class="card-tag bg-decree">Official decree No. 20</span>
+        <div class="card-title">Prime Ministerial Decree No. 20 of 2018: A New Urban Community</div>
+        <div class="card-body">The decree was issued establishing a <strong>"new urban community"</strong> on Warraq's land under the New Urban Communities Authority. Published in the Official Gazette in June 2018. By September 2018, the Authority approved creating the <strong>"Warraq New Island Development Agency."</strong> The project now had a formal institutional structure.</div>
+        <div class="card-src">Source: Official Gazette, Mashroa Masr</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2018</span><span class="ev-mo">April</span></div>
+      <div class="ev-spine"><div class="ev-dot d-proj"></div><div class="ev-line"></div></div>
+      <div class="card t-proj">
+        <span class="card-tag bg-proj">Development project</span>
+        <div class="card-title">Transfer to Urban Authority — Land Purchases Begin at EGP 6,000–12,000/m²</div>
+        <div class="card-body">Cabinet resolution formally transferring the island to the Urban Authority in cooperation with <strong>the Armed Forces Engineering Authority</strong>. The project, branded <strong>"Horus City,"</strong> includes 8 investment zones, upscale housing, a marina, hotels, and towers.</div>
+        <div class="card-src">Source: Mubashir, Mashroa Masr</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2018</span><span class="ev-mo">November</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Decree</span>
+        <div class="card-title">Corniche Land Seizure: 100m from Rawda Axis + 30m from Island Perimeter</div>
+        <div class="card-body">A decree was issued seizing land within <strong>100m of the Rawda Al-Farag axis and 30m of the island's outer perimeter</strong> to build a corniche. The Engineering Authority completed a corniche along the island's western bank.</div>
+        <div class="card-src">Source: Hurriya wa Adala, Mada Masr</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2018–2020</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force">
+        <span class="card-tag bg-force">Recurring clashes</span>
+        <div class="card-title">Repeated Rounds of Confrontations and Arrests</div>
+        <div class="card-body">Recurring clashes between residents and security forces in <strong>2018 and 2019</strong>. Security used tear gas and birdshot in each round. Demolitions repeatedly "postponed" after each escalation, only to resume. Pressure campaigns continued alongside a heavy security presence.</div>
+        <div class="card-src">Source: RT Arabic, Dustur Party</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2021</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Service closures</span>
+        <div class="card-title">Health Clinic, Post Office, and Youth Center Shut Down</div>
+        <div class="card-body">As pressure on residents intensified:<br>• <strong>Health clinic closed</strong><br>• <strong>Post office closed</strong><br>• <strong>Youth center demolished</strong><br>• <strong>Ferry operating hours reduced</strong><br>Residents described these measures as a deliberate effort to make life on the island unsustainable.</div>
+        <div class="card-src">Source: Mada Masr, Hurriya wa Adala</div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--teal)">Phase 4</span>
+      <span class="ph-lbl">Construction Advances and Total Siege — 2022 to 2023</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2022</span><span class="ev-mo">February</span></div>
+      <div class="ev-spine"><div class="ev-dot d-legal"></div><div class="ev-line"></div></div>
+      <div class="card t-legal">
+        <span class="card-tag bg-legal">Court ruling</span>
+        <div class="card-title">Court Rejects Residents' Bid to Halt Urban Development</div>
+        <div class="card-body">The <strong>Administrative Court</strong> rejected a lawsuit filed by residents seeking to stop construction of the urban community on island land. <strong>This legal setback left them in an open-ended confrontation with no effective judicial cover.</strong></div>
+        <div class="card-src">Source: Hurriya wa Adala</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2022</span><span class="ev-mo">August</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force key key-flag">
+        <span class="card-tag bg-force">Clashes + arrests</span>
+        <div class="card-title">August Clashes — Government Claims 75% of Land Acquired "Voluntarily"</div>
+        <div class="card-body">Another round of violent clashes. Security stormed the island with tear gas. Meanwhile, the head of the Warraq Development Agency announced the Authority had acquired <strong>71–75% of island land "voluntarily."</strong> <strong>Tower construction began in earnest.</strong> First construction photos circulated publicly.</div>
+        <div class="card-src">Source: RT, Al-Masry Al-Youm, TIMEP</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2022–2023</span><span class="ev-mo">—</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree">
+        <span class="card-tag bg-decree">Escalating pressure</span>
+        <div class="card-title">Forced Surveys Attempted — Violent Clashes in 2023</div>
+        <div class="card-body">Authorities attempted to conduct <strong>forced surveys</strong> of homes inside the island (to lower future compensation values). Residents pushed back forcefully. Confrontations escalated into <strong>violent clashes in 2023</strong>. The building materials ban gradually became comprehensive after a period of partial tolerance.</div>
+        <div class="card-src">Source: Mada Masr, Ghad News</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2023</span><span class="ev-mo">February</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force">
+        <span class="card-tag bg-force">Clashes</span>
+        <div class="card-title">February Clashes Following Arrest of Two Residents</div>
+        <div class="card-body">Clashes erupted on <strong>February 5, 2023</strong> after two eviction resisters were arrested. Forces fired tear gas. Residents chanted: <strong>"We're not leaving — we'll die here."</strong></div>
+        <div class="card-src">Source: Al Jazeera Mubasher, Al Jazeera Net</div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--purple)">Phase 5</span>
+      <span class="ph-lbl">Legal Documentation and Live Fire — 2024 to 2025</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2024</span><span class="ev-mo">March</span></div>
+      <div class="ev-spine"><div class="ev-dot d-proj"></div><div class="ev-line"></div></div>
+      <div class="card t-proj">
+        <span class="card-tag bg-proj">Official announcement</span>
+        <div class="card-title">Housing Minister: 1,000 Feddans Acquired — 50 Towers Under Construction</div>
+        <div class="card-body">Housing Minister <strong>Assem Al-Gazzar</strong> announced the state had "consensually" acquired <strong>1,000 feddans</strong> out of 1,295 (77% of the island). Remaining: ~<strong>315 feddans</strong>. <strong>50 of a targeted 94 towers</strong> are under construction, comprising 2,184 units. <strong>However: towers are partially complete but lack utilities, preventing occupancy.</strong></div>
+        <div class="card-src">Source: Mada Masr, Al-Masry Al-Youm</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2024</span><span class="ev-mo">September</span></div>
+      <div class="ev-spine"><div class="ev-dot d-decree"></div><div class="ev-line"></div></div>
+      <div class="card t-decree key key-flag">
+        <span class="card-tag bg-decree">Total siege</span>
+        <div class="card-title">Total, Declared Ban on Building Materials via Ferries</div>
+        <div class="card-body">In September 2024, <strong>security forces imposed a comprehensive, final ban</strong> on all building materials entering the island via ferries — ending a period of partial enforcement. The move caused significant congestion and widespread anger. <strong>Residents call it "the primary pressure tool" to force them to accept eviction.</strong> The Egyptian Commission for Rights and Freedoms documented arbitrary arrests and excessive force.</div>
+        <div class="card-src">Source: Zawia3, Mada Masr, Arabi21</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2024</span><span class="ev-mo">October</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force">
+        <span class="card-tag bg-force">Clashes + arrests</span>
+        <div class="card-title">October Clashes — 8 Residents Arrested + Solidarity Petition Launched</div>
+        <div class="card-body">Clashes broke out after eight residents were detained in protest at the siege. Forces used tear gas. <strong>On October 11, rights organizations launched an online solidarity petition</strong> in support of island families' demands.</div>
+        <div class="card-src">Source: Al-Araby Al-Jadeed</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2024</span><span class="ev-mo">November</span></div>
+      <div class="ev-spine"><div class="ev-dot d-legal"></div><div class="ev-line"></div></div>
+      <div class="card t-legal">
+        <span class="card-tag bg-legal">Official statement + prosecution</span>
+        <div class="card-title">Cabinet Statement + 10 Residents Referred to Criminal Trial</div>
+        <div class="card-body">Cabinet issued a statement asserting: <em>"The state does not confiscate anyone's property — it enforces the law against violators."</em> Simultaneously, <strong>the public prosecutor referred 10 residents to criminal trial on charges of resisting authorities — including a lawyer.</strong></div>
+        <div class="card-src">Source: State Information Service, Ghad News</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025</span><span class="ev-mo">January</span></div>
+      <div class="ev-spine"><div class="ev-dot d-legal"></div><div class="ev-line"></div></div>
+      <div class="card t-legal">
+        <span class="card-tag bg-legal">Legal prosecution</span>
+        <div class="card-title">18 Merchants Detained for "Supporting Illegal Construction"</div>
+        <div class="card-body"><strong>State Security Prosecution</strong> renewed detention of <strong>18 building materials suppliers</strong> from Qalyubiya governorate on charges of "supporting illegal construction" inside the island. <strong>Prosecutions now extended to reach the suppliers themselves</strong> — a sign of an intensifying siege.</div>
+        <div class="card-src">Source: Ghad News</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025</span><span class="ev-mo">February</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force current key key-flag">
+        <span class="key-marker">★ Live fire — critical injuries</span>
+        <div class="card-title">Live Rounds Hit Two Young Men Inside a Café — Pressure to Cover It Up</div>
+        <div class="card-body">In <strong>February 2025</strong>, a "Special Forces and Counter-Terrorism" unit raided a café targeting a different individual. Two innocent men were shot with live rounds:<br><br>• <strong>Mostafa Sayed (18)</strong>: bullet perforated his abdomen and struck his bladder — three complex surgeries — severe internal damage<br>• <strong>Ahmed Adma (20)</strong>: serious injuries<br><br><strong>Both men were subjected to threats inside the hospital to force them to drop their rights and claim the incident was "a fight between residents."</strong> Medical reports were withheld. Officers named: "Mohamed Abu Al-Qasim" and "Alaa Fathi."</div>
+        <div class="card-src">Source: Zawia3 (attached report)</div>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="ph">
+      <span class="ph-badge" style="background:var(--coral)">Phase 6</span>
+      <span class="ph-lbl">"Green Light" — Escalation, 2025 to Present</span>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025/2026</span><span class="ev-mo">February</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force">
+        <span class="card-tag bg-force">Arrest + assault</span>
+        <div class="card-title">Sayed Al-Qarmouty Detained — Ashraf Atta, a Person with Disabilities, Beaten</div>
+        <div class="card-body">• <strong>Sayed Al-Qarmouty</strong> detained over protests against the materials ban — later released<br>• <strong>Unprovoked assault on Ashraf Atta</strong> (a person with disabilities) as he attempted to bring a sack of cement on his motorcycle at Al-Qulali ferry<br>• Clashes in the Gazzareen area lasted <strong>5 hours</strong> — 5 people detained inside a garage and bound with rope</div>
+        <div class="card-src">Source: Mada Masr, Ghad News, Zawia3</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025</span><span class="ev-mo">26 March</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force">
+        <span class="card-tag bg-force">Clashes + arrests</span>
+        <div class="card-title">Shubra-Damanhour Ferry — 12 Arrested + Mohamed Saad, Who Lost His Eye, Attacked Again</div>
+        <div class="card-body">Young men attempted to bring building materials via the <strong>Shubra-Damanhour ferry</strong>. Security forces detained <strong>12 people plus 4 solidarity protesters from Shubra al-Kheima</strong>. Forces also stopped <strong>Mohamed Saad</strong> — a young man who lost his left eye four years earlier during peaceful protests — and assaulted him again.</div>
+        <div class="card-src">Source: Zawia3, Diwan Al-Umran, Arabi21</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025</span><span class="ev-mo">12 April</span></div>
+      <div class="ev-spine"><div class="ev-dot d-force"></div><div class="ev-line"></div></div>
+      <div class="card t-force current key key-flag">
+        <span class="key-marker">★ Gas canisters fired directly at homes</span>
+        <div class="card-title">Gas Grenades Launched Directly Into Homes — Mass Suffocation</div>
+        <div class="card-body">On the evening of <strong>April 12, 2025</strong>, forces launched an assault from the <strong>Rawda Al-Farag axis</strong> lasting over four hours. The Egyptian Commission for Rights and Freedoms documented:<br><br>• <strong>Gas canisters fired directly into residential buildings</strong><br>• Suffocation and loss of consciousness among <strong>children and elderly</strong><br>• Young man <strong>Yousef Sammoura</strong> severely beaten and humiliated with an officer's boot placed on his head<br>• Multiple arrests<br><br><strong>The Interior Ministry issued no statement on these specific events.</strong></div>
+        <div class="card-src">Source: Diwan Al-Umran, Mada Masr, Noon Post</div>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="ev-date"><span class="ev-yr">2025</span><span class="ev-mo">ongoing</span></div>
+      <div class="ev-spine"><div class="ev-dot d-current"></div><div class="ev-line"></div></div>
+      <div class="card t-current current">
+        <span class="key-marker">◉ Current situation</span>
+        <div class="card-title">Present: A Reported "Green Light" to Close the File</div>
+        <div class="card-body">Sources briefed on the matter told <strong>Zawia3</strong> that a <strong>"sovereign green light"</strong> has been issued to security agencies to intensify pressure and close the Warraq file permanently, driven by pressure from foreign investors and project delays.<br><br><strong>What remains:</strong> ~315 feddans held by refusing residents<br><strong>Residents' consistent demand:</strong> 300 feddans inside the island for resettlement — consistently refused<br><strong>State's offer:</strong> relocation to units in new cities + 3 years' rent subsidy</div>
+        <div class="card-src">Source: Zawia3 (attached report — 2025)</div>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0 8px;">
+      <div class="callout">
+        <div class="callout-title">The Legal Standoff</div>
+        <div class="callout-body">The government relies on Law No. 7 of 1991 (private state property) and Law 144 of 2017 (regularizing squatting). Residents hold documented property deeds dating to the 1940s and cite the 2002 Administrative Court ruling. The Council of State has issued rulings in some residents' favor, but the crisis remains at an impasse. The Egyptian Center for Economic and Social Rights and international organizations have questioned whether the state is meeting international standards for voluntary resettlement.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="collapse-btn-wrap">
+    <button class="btn-collapse" onclick="collapseTl()">
+      <span>↑</span>
+      <span>Collapse the timeline</span>
+    </button>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Warraq Island Timeline 1998–2025 | Compiled by Zawia3</span>
+  <span>Sources: Al-Masry Al-Youm, Al Jazeera, Mada Masr, Diwan Al-Umran, Daraj, TIMEP, Egyptian Commission for Rights, Zawia3</span>
+</div>
+
+</div>
+
+<script>
+function notifyHeight(){
+  var h = document.getElementById('root').offsetHeight;
+  window.parent.postMessage({type:'chartResize', height:h}, '*');
+}
+function expandTl(){
+  document.getElementById('full-tl').classList.add('open');
+  document.getElementById('fade-out').style.opacity = '0';
+  document.getElementById('expand-btn-wrap').style.display = 'none';
+  document.getElementById('collapse-btn-wrap').style.display = 'flex';
+  setTimeout(notifyHeight, 50);
+}
+function collapseTl(){
+  document.getElementById('full-tl').classList.remove('open');
+  document.getElementById('fade-out').style.opacity = '1';
+  document.getElementById('expand-btn-wrap').style.display = 'flex';
+  document.getElementById('collapse-btn-wrap').style.display = 'none';
+  document.getElementById('root').scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(notifyHeight, 100);
+}
+setTimeout(notifyHeight, 800);
+window.addEventListener('resize', notifyHeight);
+try { new ResizeObserver(function(){ setTimeout(notifyHeight,100); }).observe(document.body); } catch(e) {}
+</script>
+</body>
+</html>
